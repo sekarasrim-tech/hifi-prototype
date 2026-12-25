@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Desa — Layar Pembeli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#2D4739',
+            'primary-hover': '#23382D',
+            accent: '#C87D32',
+            cream: '#F8F7F4',
+            surface: '#FFFFFF',
+            border: '#E2E0D8',
+            'ink-primary': '#1F2421',
+            'ink-secondary': '#6B726E',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8F7F4;
+      color: #1F2421;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink-primary min-h-screen flex flex-col">
+  <div id="customer-app" class="min-h-screen flex flex-col"></div>
+
+  <script>
+    const QRIS_STORAGE_KEY = 'kopidesa_qris_display';
+
+    const FALLBACK_IMAGE =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23EAE8E1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236B726E' font-family='Plus Jakarta Sans, sans-serif' font-size='22' font-weight='600'%3EFoto Menu Kopi Desa%3C/text%3E%3C/svg%3E";
+
+    const MENU_ITEMS = [
+      {
+        id: 'gudeg-jogja',
+        name: 'Gudeg Jogja',
+        type: 'Prasmanan',
+        category: 'Lauk',
+        subcategory: null,
+        price: 18000,
+        badge: null,
+        image:
+          'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'opor-ayam',
+        name: 'Opor Ayam',
+        type: 'Prasmanan',
+        category: 'Lauk',
+        subcategory: null,
+        price: 18000,
+        badge: 'Best Seller',
+        image:
+          'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'ayam-goreng-kalasan',
+        name: 'Ayam Goreng Kalasan',
+        type: 'Prasmanan',
+        category: 'Lauk',
+        subcategory: null,
+        price: 18000,
+        badge: 'Best Seller',
+        image:
+          'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'ikan-nila',
+        name: 'Ikan Nila Goreng / Bakar',
+        type: 'Prasmanan',
+        category: 'Lauk',
+        subcategory: null,
+        price: 22000,
+        badge: null,
+        image:
+          'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'es-kopi-desa',
+        name: 'Es Kopi Desa',
+        type: 'Non Prasmanan',
+        category: 'Minuman',
+        subcategory: 'Milk Based',
+        price: 15000,
+        badge: 'Signature',
+        image:
+          'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'kopi-susu-gula-aren',
+        name: 'Kopi Susu Gula Aren',
+        type: 'Non Prasmanan',
+        category: 'Minuman',
+        subcategory: 'Milk Based',
+        price: 17000,
+        badge: 'Best Seller',
+        image:
+          'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+      },
+    ];
+
+    const CATEGORIES = {
+      Prasmanan: ['Semua', 'Lauk', 'Sayur dan Pelengkap'],
+      'Non Prasmanan': ['Semua', 'Makanan Utama', 'Makanan Ringan', 'Minuman'],
+    };
+
+    const DRINK_SUBCATEGORIES = [
+      'Semua',
+      'Espresso Based',
+      'Milk Based',
+      'Manual Brew',
+    ];
+
+    const customerState = {
+      filterType: 'Non Prasmanan',
+      filterCategory: 'Minuman',
+      filterSubcategory: 'Milk Based',
+    };
+
+    function formatRupiah(amount) {
+      return 'Rp' + (Number(amount) || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getActiveQrisData() {
+      try {
+        const data = JSON.parse(localStorage.getItem(QRIS_STORAGE_KEY) || 'null');
+        if (data && data.status === 'waiting') {
+          return data;
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    }
+
+    function getFilteredMenu() {
+      return MENU_ITEMS.filter((item) => {
+        if (item.type !== customerState.filterType) return false;
+        if (
+          customerState.filterCategory !== 'Semua' &&
+          item.category !== customerState.filterCategory
+        ) {
+          return false;
+        }
+        if (
+          customerState.filterType === 'Non Prasmanan' &&
+          customerState.filterCategory === 'Minuman' &&
+          customerState.filterSubcategory !== 'Semua' &&
+          item.subcategory !== customerState.filterSubcategory
+        ) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function renderQrisMode(qrisData) {
+      return `
+        <header class="px-8 py-5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-base">KD</div>
+            <span class="text-xl font-extrabold tracking-tight text-ink-primary">Kopi Desa</span>
+          </div>
+          <span class="text-xs font-medium text-ink-secondary px-3 py-1 rounded-full bg-surface border border-border">
+            Layar Pembeli
+          </span>
+        </header>
+
+        <main class="flex-1 flex items-center justify-center p-6">
+          <div class="bg-surface border border-border rounded-xl p-8 w-full max-w-md text-center shadow-sm">
+            <p class="text-sm font-medium text-ink-secondary mb-1">Pembayaran QRIS</p>
+            <h1 class="text-2xl font-extrabold text-ink-primary mb-6">
+              Total Bayar ${formatRupiah(qrisData.total)}
+            </h1>
+
+            <div class="bg-[#F3F1EC] border border-border rounded-xl p-6 mb-5 flex flex-col items-center justify-center">
+              <svg class="w-52 h-52 text-ink-primary" viewBox="0 0 100 100" fill="currentColor" aria-label="Kode QRIS">
+                <rect x="8" y="8" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="5"/>
+                <rect x="15" y="15" width="12" height="12" rx="1"/>
+                <rect x="66" y="8" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="5"/>
+                <rect x="73" y="15" width="12" height="12" rx="1"/>
+                <rect x="8" y="66" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="5"/>
+                <rect x="15" y="73" width="12" height="12" rx="1"/>
+                <rect x="42" y="10" width="8" height="8"/>
+                <rect x="52" y="18" width="8" height="8"/>
+                <rect x="42" y="26" width="14" height="8"/>
+                <rect x="10" y="42" width="10" height="8"/>
+                <rect x="24" y="42" width="16" height="8"/>
+                <rect x="44" y="42" width="12" height="12"/>
+                <rect x="62" y="42" width="10" height="8"/>
+                <rect x="78" y="42" width="14" height="12"/>
+                <rect x="16" y="52" width="12" height="8"/>
+                <rect x="34" y="52" width="8" height="10"/>
+                <rect x="58" y="52" width="16" height="8"/>
+                <rect x="42" y="66" width="8" height="16"/>
+                <rect x="54" y="70" width="12" height="8"/>
+                <rect x="70" y="66" width="8" height="12"/>
+                <rect x="82" y="68" width="10" height="10"/>
+                <rect x="54" y="84" width="14" height="8"/>
+                <rect x="74" y="82" width="18" height="10"/>
+              </svg>
+              <span class="text-xs font-semibold text-ink-secondary mt-3">Kode QRIS · ${escapeHtml(
+                qrisData.orderCode || ''
+              )}</span>
+            </div>
+
+            <p class="text-sm text-ink-secondary">Pindai kode QRIS untuk membayar.</p>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderCatalogMode() {
+      const filtered = getFilteredMenu();
+      const categories = CATEGORIES[customerState.filterType] || [];
+      const showSubcategories =
+        customerState.filterType === 'Non Prasmanan' &&
+        customerState.filterCategory === 'Minuman';
+
+      return `
+        <header class="bg-surface border-b border-border px-6 lg:px-8 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-sm">KD</div>
+            <div>
+              <h1 class="text-lg font-extrabold text-ink-primary leading-tight">Kopi Desa</h1>
+              <p class="text-xs text-ink-secondary">Daftar Menu</p>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-ink-secondary px-3 py-1 rounded-full bg-cream border border-border">
+            Layar Pembeli
+          </span>
+        </header>
+
+        <main class="flex-1 max-w-6xl w-full mx-auto px-6 lg:px-8 py-6 flex flex-col">
+          <!-- Tab Prasmanan / Non Prasmanan -->
+          <div class="flex items-center gap-6 border-b border-border mb-4">
+            ${['Prasmanan', 'Non Prasmanan']
+              .map((type) => {
+                const active = customerState.filterType === type;
+                return `
+                  <button
+                    onclick="setCustomerFilterType('${type}')"
+                    class="pb-2.5 text-sm font-semibold border-b-2 transition cursor-pointer ${
+                      active
+                        ? 'border-primary text-ink-primary'
+                        : 'border-transparent text-ink-secondary hover:text-ink-primary'
+                    }"
+                  >
+                    ${type}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Chip Kategori -->
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            ${categories
+              .map((cat) => {
+                const active = customerState.filterCategory === cat;
+                return `
+                  <button
+                    onclick="setCustomerFilterCategory('${cat}')"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      active
+                        ? 'bg-primary text-white'
+                        : 'bg-surface text-ink-primary border border-border hover:bg-cream'
+                    }"
+                  >
+                    ${cat}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Chip Subkategori Minuman -->
+          ${
+            showSubcategories
+              ? `
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+              ${DRINK_SUBCATEGORIES.map((sub) => {
+                const active = customerState.filterSubcategory === sub;
+                return `
+                  <button
+                    onclick="setCustomerFilterSubcategory('${sub}')"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      active
+                        ? 'bg-primary text-white'
+                        : 'bg-surface text-ink-primary border border-border hover:bg-cream'
+                    }"
+                  >
+                    ${sub}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `
+              : '<div class="mb-2"></div>'
+          }
+
+          <!-- Grid Kartu Menu Pembeli (Tanpa Tombol Apapun) -->
+          ${
+            filtered.length > 0
+              ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pb-6">
+              ${filtered
+                .map((item) => {
+                  const badgeHtml = item.badge
+                    ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                        item.badge === 'Signature'
+                          ? 'bg-accent text-white'
+                          : 'bg-[#EAE8E1] text-ink-primary'
+                      }">${escapeHtml(item.badge)}</span>`
+                    : '';
+
+                  return `
+                    <article class="bg-surface border border-border rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
+                      <div>
+                        <div class="aspect-[16/10] w-full rounded-lg overflow-hidden bg-[#EAE8E1] mb-3">
+                          <img
+                            src="${item.image}"
+                            alt="${escapeHtml(item.name)}"
+                            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </div>
+                        <h2 class="text-sm font-bold text-ink-primary leading-snug mb-1.5">${escapeHtml(
+                          item.name
+                        )}</h2>
+                        <div class="min-h-[22px] mb-2">
+                          ${badgeHtml}
+                        </div>
+                      </div>
+                      <p class="text-right text-sm font-bold text-ink-primary">${formatRupiah(
+                        item.price
+                      )}</p>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>
+          `
+              : `
+            <div class="bg-surface border border-border rounded-xl p-10 text-center my-4">
+              <p class="text-sm font-semibold text-ink-primary mb-1">Belum ada menu pada kategori ini</p>
+              <p class="text-xs text-ink-secondary">Silakan pilih kategori lainnya.</p>
+            </div>
+          `
+          }
+        </main>
+
+        <footer class="bg-surface border-t border-border py-4 px-6 text-center mt-auto">
+          <p class="text-xs font-medium text-ink-secondary">
+            Ingin tahu lebih lanjut? Tanyakan ke kasir.
+          </p>
+        </footer>
+      `;
+    }
+
+    function renderCustomerScreen() {
+      const root = document.getElementById('customer-app');
+      const qrisData = getActiveQrisData();
+      root.innerHTML = qrisData ? renderQrisMode(qrisData) : renderCatalogMode();
+    }
+
+    window.setCustomerFilterType = function (type) {
+      customerState.filterType = type;
+      customerState.filterCategory = type === 'Prasmanan' ? 'Lauk' : 'Semua';
+      customerState.filterSubcategory = 'Semua';
+      renderCustomerScreen();
+    };
+
+    window.setCustomerFilterCategory = function (cat) {
+      customerState.filterCategory = cat;
+      customerState.filterSubcategory = 'Semua';
+      renderCustomerScreen();
+    };
+
+    window.setCustomerFilterSubcategory = function (sub) {
+      customerState.filterSubcategory = sub;
+      renderCustomerScreen();
+    };
+
+    // Real-time sync with index.html via localStorage 'storage' event
+    window.addEventListener('storage', (e) => {
+      if (e.key === QRIS_STORAGE_KEY) {
+        renderCustomerScreen();
+      }
+    });
+
+    // Also refresh on window focus
+    window.addEventListener('focus', renderCustomerScreen);
+
+    renderCustomerScreen();
+  </script>
+</body>
+</html>
