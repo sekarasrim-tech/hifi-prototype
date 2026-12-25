@@ -1924,8 +1924,8 @@ function renderOpenBillListHtml(filteredBills) {
         <div class="bg-surface border border-border rounded-xl p-10 text-center">
           <p class="text-sm text-ink-secondary">
             Tidak ada Open Bill atas nama '${escapeHtml(
-              query
-            )}'. Periksa ejaan, atau mulai
+        query
+      )}'. Periksa ejaan, atau mulai
             <button
               onclick="resetTransaction()"
               class="font-semibold text-ink-primary underline hover:text-primary cursor-pointer"
@@ -1947,22 +1947,22 @@ function renderOpenBillListHtml(filteredBills) {
   return `
     <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
       ${filteredBills
-        .map(
-          (b) => `
+      .map(
+        (b) => `
           <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-cream/50 transition">
             <div>
               <p class="text-sm font-semibold text-ink-primary">${escapeHtml(
-                b.customerName
-              )}</p>
+          b.customerName
+        )}</p>
               <p class="text-xs text-ink-secondary mt-0.5">${escapeHtml(
-                b.code
-              )} · ${escapeHtml(b.orderType)}</p>
+          b.code
+        )} · ${escapeHtml(b.orderType)}</p>
             </div>
 
             <div class="flex items-center justify-between sm:justify-end gap-4">
               <span class="text-sm font-bold text-ink-primary">${formatRupiah(
-                b.total
-              )}</span>
+          b.total
+        )}</span>
               <div class="flex items-center gap-2">
                 <button
                   onclick="openBillDetailModal('${escapeHtml(b.code)}')"
@@ -1980,8 +1980,8 @@ function renderOpenBillListHtml(filteredBills) {
             </div>
           </div>
         `
-        )
-        .join('')}
+      )
+      .join('')}
     </div>
   `;
 }
@@ -2218,10 +2218,10 @@ function getFilteredHistory() {
   const q = state.historySearch.trim().toLowerCase();
   return q
     ? allHistory.filter(
-        (h) =>
-          h.customerName.toLowerCase().includes(q) ||
-          h.code.toLowerCase().includes(q)
-      )
+      (h) =>
+        h.customerName.toLowerCase().includes(q) ||
+        h.code.toLowerCase().includes(q)
+    )
     : allHistory;
 }
 
@@ -2241,29 +2241,29 @@ function renderRiwayatListHtml(history) {
   return `
     <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
       ${history
-        .map(
-          (h) => `
+      .map(
+        (h) => `
         <button
           onclick="openHistoryDetailModal('${escapeHtml(h.code)}')"
           class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-cream/60 transition cursor-pointer"
         >
           <div>
             <p class="text-sm font-semibold text-ink-primary">${escapeHtml(
-              h.customerName
-            )}</p>
+          h.customerName
+        )}</p>
             <p class="text-xs text-ink-secondary mt-0.5">${escapeHtml(
-              h.code
-            )} · ${escapeHtml(h.orderType)} · ${escapeHtml(
-            h.paymentMethod || 'Tunai'
-          )}</p>
+          h.code
+        )} · ${escapeHtml(h.orderType)} · ${escapeHtml(
+          h.paymentMethod || 'Tunai'
+        )}</p>
           </div>
           <span class="text-sm font-bold text-ink-primary shrink-0">${formatRupiah(
-            h.total
-          )}</span>
+          h.total
+        )}</span>
         </button>
       `
-        )
-        .join('')}
+      )
+      .join('')}
     </div>
   `;
 }
@@ -2659,20 +2659,33 @@ function renderModals() {
       )}</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <button
-              onclick="saveAsOpenBill()"
-              class="py-3 px-4 rounded-xl border border-border bg-surface hover:bg-cream text-ink-primary text-xs sm:text-sm font-semibold transition cursor-pointer"
-            >
-              Simpan sebagai Open Bill
-            </button>
-            <button
-              onclick="openPaymentModal()"
-              class="py-3 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
-            >
-              Bayar Sekarang
-            </button>
-          </div>
+          ${
+            o.orderType === 'Take Away'
+              ? `
+                <button
+                  onclick="openPaymentModal()"
+                  class="w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition cursor-pointer"
+                >
+                  Bayar Sekarang
+                </button>
+              `
+              : `
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    onclick="saveAsOpenBill()"
+                    class="py-3 px-4 rounded-xl border border-border bg-surface hover:bg-cream text-ink-primary text-xs sm:text-sm font-semibold transition cursor-pointer"
+                  >
+                    Simpan sebagai Open Bill
+                  </button>
+                  <button
+                    onclick="openPaymentModal()"
+                    class="py-3 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+                  >
+                    Bayar Sekarang
+                  </button>
+                </div>
+              `
+          }
         </div>
       </div>
     `;
@@ -2784,8 +2797,8 @@ function renderModals() {
                   <div class="flex items-center justify-between">
                     <span class="text-sm font-medium text-ink-secondary">Kembalian</span>
                     <span class="text-lg font-extrabold text-ink-primary">${formatRupiah(
-              change
-            )}</span>
+            change
+          )}</span>
                   </div>
                 `
           : `
@@ -2826,11 +2839,11 @@ function renderModals() {
           `
           : `
             <div class="py-5 px-4 rounded-xl ${state.cardPaymentFailed
-          ? 'bg-red-50/70 border border-red-200'
-          : 'bg-cream border border-border'
-        } text-center space-y-3">
+            ? 'bg-red-50/70 border border-red-200'
+            : 'bg-cream border border-border'
+          } text-center space-y-3">
               ${state.cardPaymentFailed
-          ? `
+            ? `
                 <p class="text-sm font-semibold text-red-600">
                   Pembayaran ${state.paymentMethod} gagal. Coba lagi atau pilih metode lain.
                 </p>
@@ -2841,7 +2854,7 @@ function renderModals() {
                   Coba Lagi
                 </button>
               `
-          : `
+            : `
                 <div>
                   <p class="text-sm font-semibold text-ink-primary mb-1">
                     Tempelkan atau masukkan kartu pada mesin EDC.
@@ -2857,7 +2870,7 @@ function renderModals() {
                   Simulasikan Gagal
                 </button>
               `
-        }
+          }
             </div>
           `
       }
@@ -2997,11 +3010,10 @@ window.setCustomerName = function (val) {
   if (btn) {
     const canConfirm = state.cart.length > 0 && state.customerName.trim().length > 0;
     btn.disabled = !canConfirm;
-    btn.className = `w-full py-3.5 px-4 rounded-xl text-sm font-bold transition ${
-      canConfirm
+    btn.className = `w-full py-3.5 px-4 rounded-xl text-sm font-bold transition ${canConfirm
         ? 'bg-primary hover:bg-primary-hover text-white cursor-pointer'
         : 'bg-[#EAE8E1] text-ink-secondary cursor-not-allowed'
-    }`;
+      }`;
   }
 };
 
@@ -3082,8 +3094,8 @@ function updatePaymentCashUI() {
         <div class="flex items-center justify-between">
           <span class="text-sm font-medium text-ink-secondary">Kembalian</span>
           <span class="text-lg font-extrabold text-ink-primary">${formatRupiah(
-            change
-          )}</span>
+          change
+        )}</span>
         </div>
       `
         : `
@@ -3096,11 +3108,10 @@ function updatePaymentCashUI() {
   const payBtn = document.getElementById('pay-submit-btn');
   if (payBtn) {
     payBtn.disabled = !isTunaiValid;
-    payBtn.className = `px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
-      isTunaiValid
+    payBtn.className = `px-4 py-1.5 rounded-lg text-xs font-semibold transition ${isTunaiValid
         ? 'bg-primary hover:bg-primary-hover text-white cursor-pointer'
         : 'bg-[#EAE8E1] text-ink-secondary cursor-not-allowed'
-    }`;
+      }`;
   }
 
   const quickCashWrap = document.getElementById('quick-cash-buttons');
@@ -3112,11 +3123,10 @@ function updatePaymentCashUI() {
         return `
           <button
             onclick="setCashInput(${opt.amount})"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
-              active
-                ? 'bg-primary text-white'
-                : 'bg-surface text-ink-primary border border-border hover:bg-cream'
-            }"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${active
+            ? 'bg-primary text-white'
+            : 'bg-surface text-ink-primary border border-border hover:bg-cream'
+          }"
           >
             ${opt.label}
           </button>
