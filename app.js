@@ -8,12 +8,14 @@ const STORAGE_KEYS = {
   QRIS_DISPLAY: 'kopidesa_qris_display',
   ORDER_COUNTER: 'kopidesa_order_counter',
   KS02_SEEDED: 'kopidesa_ks02_seeded',
+  HISTORY_SEEDED: 'kopidesa_history_seeded',
 };
 
 const FALLBACK_IMAGE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23EAE8E1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236B726E' font-family='Plus Jakarta Sans, sans-serif' font-size='22' font-weight='600'%3EFoto Menu Kopi Desa%3C/text%3E%3C/svg%3E";
 
 const MENU_ITEMS = [
+  // A. PRASMANAN - LAUK (1-4)
   {
     id: 'gudeg-jogja',
     name: 'Gudeg Jogja',
@@ -23,7 +25,7 @@ const MENU_ITEMS = [
     price: 18000,
     badge: null,
     description:
-      'Nangka muda dimasak perlahan dengan santan dan gula aren khas Yogyakarta, disajikan dengan cita rasa manis gurih autentik.',
+      'Nangka muda dimasak perlahan dengan santan dan gula aren khas Yogyakarta, menghadirkan cita rasa manis gurih autentik.',
     image:
       'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
   },
@@ -66,6 +68,504 @@ const MENU_ITEMS = [
     image:
       'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=800&q=80',
   },
+
+  // A. PRASMANAN - SAYUR DAN PELENGKAP (5-8)
+  {
+    id: 'sambal-krecek',
+    name: 'Sambal Krecek',
+    type: 'Prasmanan',
+    category: 'Sayur dan Pelengkap',
+    subcategory: null,
+    price: 8000,
+    badge: 'Best Seller',
+    description:
+      'Krecek kulit sapi kenyal dimasak dengan bumbu santan pedas gurih dan kacang tolo khas Jawa.',
+    image:
+      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'oseng-tempe-cabe-hijau',
+    name: 'Oseng Tempe Cabe Hijau',
+    type: 'Prasmanan',
+    category: 'Sayur dan Pelengkap',
+    subcategory: null,
+    price: 7000,
+    badge: null,
+    description:
+      'Tumis tempe potong dadu dengan irisan cabai hijau segar, bawang merah, dan kecap manis.',
+    image:
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'sayur-asem',
+    name: 'Sayur Asem',
+    type:
+      'Prasmanan',
+    category: 'Sayur dan Pelengkap',
+    subcategory: null,
+    price: 8000,
+    badge: null,
+    description:
+      'Sayur berkuah asam segar berisi labu siam, kacang panjang, jagung manis, dan melinjo.',
+    image:
+      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'aneka-lalapan-dan-sambal',
+    name: 'Aneka Lalapan dan Sambal',
+    type: 'Prasmanan',
+    category: 'Sayur dan Pelengkap',
+    subcategory: null,
+    price: 5000,
+    badge: null,
+    description:
+      'Sayuran lalap segar (timun, kemangi, kol, selada) lengkap dengan sambal terasi atau sambal bawang.',
+    image:
+      'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // B. NON PRASMANAN - MAKANAN UTAMA - MAKANAN KHAS INDONESIA (9-16)
+  {
+    id: 'nasi-goreng-jawa',
+    name: 'Nasi Goreng Jawa',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 25000,
+    badge: 'Best Seller',
+    description:
+      'Nasi goreng bumbu terasi dan bawang putih dengan suwiran ayam kampung, telur mata sapi, dan acar segar.',
+    image:
+      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'soto-ayam-kampung',
+    name: 'Soto Ayam Kampung',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 20000,
+    badge: null,
+    description:
+      'Kuah kaldu ayam kuning hangat dengan suwiran ayam kampung, soun, telur rebus, dan taburan koya gurih.',
+    image:
+      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'gudeg-jogja-komplit',
+    name: 'Gudeg Jogja Komplit',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 25000,
+    badge: 'Best Seller',
+    description:
+      'Paket nasi hangat dengan gudeg nangka, sambal krecek, telur pindang, dan ayam suwir opor khas Jogja.',
+    image:
+      'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'ayam-penyet-sambal-ijo',
+    name: 'Ayam Penyet Sambal Ijo',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 22000,
+    badge: null,
+    description:
+      'Ayam goreng empuk yang dipenyet dengan sambal cabai hijau pedas gurih, tahu, tempe, dan lalapan.',
+    image:
+      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'ikan-bakar-jimbaran',
+    name: 'Ikan Bakar Jimbaran',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 35000,
+    badge: null,
+    description:
+      'Ikan segar bakar bumbu khas Jimbaran yang kaya rempah, disajikan bersama sambal matah dan nasi putih.',
+    image:
+      'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'sate-ayam-sapi',
+    name: 'Sate Ayam / Sate Sapi',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 28000,
+    badge: null,
+    description:
+      'Tusukan daging pilihan dibakar di atas arang dengan siraman bumbu kacang kental atau kecap manis.',
+    image:
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'rawon-daging',
+    name: 'Rawon Daging',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 30000,
+    badge: null,
+    description:
+      'Sup daging sapi berkuah hitam pekat khas kluwek Jawa Timur, dilengkapi tauge pendek, telur asin, dan sambal.',
+    image:
+      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'tongseng-kambing',
+    name: 'Tongseng Kambing',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Khas Indonesia',
+    price: 32000,
+    badge: null,
+    description:
+      'Olahan daging kambing empuk dalam kuah santan rempah manis pedas dengan irisan kol, tomat, dan cabai rawit.',
+    image:
+      'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // B. NON PRASMANAN - MAKANAN UTAMA - MAKANAN BARAT (17-23)
+  {
+    id: 'spaghetti-aglio-olio',
+    name: 'Spaghetti Aglio Olio',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 26000,
+    badge: null,
+    description:
+      'Pasta spaghetti al dente ditumis dengan minyak zaitun, bawang putih panggang, cabai kering, dan peterseli.',
+    image:
+      'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'spaghetti-carbonara',
+    name: 'Spaghetti Carbonara',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 28000,
+    badge: 'Best Seller',
+    description:
+      'Spaghetti saus krim keju parmesan yang lembut, dilengkapi potongan smoked beef renyah dan lada hitam.',
+    image:
+      'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'chicken-steak-mushroom',
+    name: 'Chicken Steak with Mushroom Sauce',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 35000,
+    badge: 'Best Seller',
+    description:
+      'Fillet dada ayam panggang juicy dengan saus jamur creamy, kentang goreng, dan sayuran tumis.',
+    image:
+      'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'beef-steak-blackpepper',
+    name: 'Beef Steak Blackpepper',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 45000,
+    badge: null,
+    description:
+      'Steik daging sapi pilihan dengan saus lada hitam aromatik, disajikan bersama mashed potato dan buncis.',
+    image:
+      'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'fish-and-chips',
+    name: 'Fish & Chips',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 32000,
+    badge: null,
+    description:
+      'Fillet ikan dori goreng tepung renyah keemasan dengan kentang goreng dan saus tartar segar.',
+    image:
+      'https://images.unsplash.com/photo-1579208575657-c595a05383b7?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'classic-beef-burger',
+    name: 'Classic Beef Burger',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 30000,
+    badge: null,
+    description:
+      'Roti brioche lembut dengan patty daging sapi panggang, keju cheddar, selada, tomat, dan saus spesial.',
+    image:
+      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'chicken-sandwich-fries',
+    name: 'Chicken Sandwich with Fries',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Barat',
+    price: 28000,
+    badge: null,
+    description:
+      'Roti lapis isi ayam panggang berbumbu, sayuran segar, dan saus mayones, lengkap dengan kentang goreng.',
+    image:
+      'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // B. NON PRASMANAN - MAKANAN UTAMA - MAKANAN JEPANG (24-28)
+  {
+    id: 'chicken-katsu-rice',
+    name: 'Chicken Katsu with Rice',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Jepang',
+    price: 28000,
+    badge: 'Best Seller',
+    description:
+      'Ayam goreng tepung panko renyah khas Jepang, disajikan dengan nasi hangat, salad kol, dan saus tonkatsu.',
+    image:
+      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'beef-teriyaki-donburi',
+    name: 'Beef Teriyaki Donburi',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Jepang',
+    price: 32000,
+    badge: null,
+    description:
+      'Irisan daging sapi tipis dimasak saus teriyaki manis gurih di atas semangkuk nasi pulen dan taburan wijen.',
+    image:
+      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'salmon-teriyaki',
+    name: 'Salmon Teriyaki',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Jepang',
+    price: 42000,
+    badge: null,
+    description:
+      'Fillet salmon panggang dengan glasir saus teriyaki autentik, disajikan dengan nasi putih dan edamame.',
+    image:
+      'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'ramen-ayam-pedas',
+    name: 'Ramen Ayam Pedas',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Jepang',
+    price: 28000,
+    badge: null,
+    description:
+      'Mi ramen kenyal dalam kuah kaldu pedas gurih dengan topping ayam chashu, telur ajitama, dan nori.',
+    image:
+      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'sushi-roll',
+    name: 'Sushi Roll (Tuna / Salmon / Veggie)',
+    type: 'Non Prasmanan',
+    category: 'Makanan Utama',
+    subcategory: 'Makanan Jepang',
+    price: 26000,
+    badge: null,
+    description:
+      'Gulungan nasi sushi segar dengan pilihan isian tuna, salmon, atau sayuran, lengkap dengan shoyu dan wasabi.',
+    image:
+      'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // C. NON PRASMANAN - MAKANAN RINGAN - CAMILAN (29-35)
+  {
+    id: 'cireng',
+    name: 'Cireng',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 12000,
+    badge: null,
+    description:
+      'Aci digoreng renyah di luar dan kenyal di dalam, disajikan hangat dengan bumbu rujak pedas manis.',
+    image:
+      'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'risol-ayam',
+    name: 'Risol Ayam',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 14000,
+    badge: null,
+    description:
+      'Risoles kulit tipis renyah berisi ragout ayam gurih dan wortel, cocok dinikmati dengan cabai rawit.',
+    image:
+      'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'kentang-goreng',
+    name: 'Kentang Goreng',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 15000,
+    badge: null,
+    description:
+      'French fries renyah berbumbu garam laut, disajikan dengan saus sambal dan saus tomat.',
+    image:
+      'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'bola-ubi',
+    name: 'Bola Ubi',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 12000,
+    badge: null,
+    description:
+      'Bola-bola ubi kopong manis renyah yang digoreng keemasan, favorit camilan santai sore hari.',
+    image:
+      'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'mendoan',
+    name: 'Mendoan',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 12000,
+    badge: null,
+    description:
+      'Tempe mendoan khas Banyumas berbalut adonan tepung daun bawang hangat, disajikan bersama sambal kecap.',
+    image:
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'takoyaki',
+    name: 'Takoyaki',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 15000,
+    badge: null,
+    description:
+      'Bola adonan panggang khas Jepang berisi potongan gurita, disiram saus takoyaki, mayones, dan katsuobushi.',
+    image:
+      'https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'tempura-udang',
+    name: 'Tempura Udang',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Camilan',
+    price: 20000,
+    badge: null,
+    description:
+      'Udang segar berlapis tepung tempura ringan dan renyah, disajikan bersama saus celup tentsuyu.',
+    image:
+      'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // C. NON PRASMANAN - MAKANAN RINGAN - MAKANAN PEMBUKA (36-37)
+  {
+    id: 'miso-soup',
+    name: 'Miso Soup',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Makanan Pembuka',
+    price: 12000,
+    badge: null,
+    description:
+      'Sup kaldu dashi hangat dengan pasta miso fermentasi, potongan tahu sutra, rumput laut wakame, dan daun bawang.',
+    image:
+      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'caesar-salad',
+    name: 'Caesar Salad',
+    type: 'Non Prasmanan',
+    category: 'Makanan Ringan',
+    subcategory: 'Makanan Pembuka',
+    price: 22000,
+    badge: null,
+    description:
+      'Selada romaine segar dengan crouton renyah, parutan keju parmesan, dan dressing caesar klasik.',
+    image:
+      'https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // D. NON PRASMANAN - MINUMAN - ESPRESSO BASED (38-41)
+  {
+    id: 'espresso-single-double',
+    name: 'Espresso Single/Double',
+    type: 'Non Prasmanan',
+    category: 'Minuman',
+    subcategory: 'Espresso Based',
+    price: 14000,
+    badge: null,
+    description:
+      'Ekstraksi kopi arabika pilihan dengan crema tebal dan karakter rasa pekat yang aromatik.',
+    image:
+      'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'cappuccino',
+    name: 'Cappuccino',
+    type: 'Non Prasmanan',
+    category: 'Minuman',
+    subcategory: 'Espresso Based',
+    price: 18000,
+    badge: null,
+    description:
+      'Perpaduan seimbang antara espresso, susu steamed hangat, dan microfoam lembut di atasnya.',
+    image:
+      'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'caffe-latte',
+    name: 'Caffe Latte',
+    type: 'Non Prasmanan',
+    category: 'Minuman',
+    subcategory: 'Espresso Based',
+    price: 18000,
+    badge: null,
+    description:
+      'Espresso lembut berpadu susu segar yang creamy dan nyaman dinikmati panas maupun dingin.',
+    image:
+      'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'americano',
+    name: 'Americano',
+    type: 'Non Prasmanan',
+    category: 'Minuman',
+    subcategory: 'Espresso Based',
+    price: 15000,
+    badge: null,
+    description:
+      'Shot espresso yang dipadukan dengan air mineral untuk cita rasa kopi hitam yang ringan dan bersih.',
+    image:
+      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // D. NON PRASMANAN - MINUMAN - MILK BASED (42-43)
   {
     id: 'es-kopi-desa',
     name: 'Es Kopi Desa',
@@ -91,6 +591,111 @@ const MENU_ITEMS = [
       'Kopi susu klasik dengan gula aren organik pilihan.',
     image:
       'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+  },
+
+  // D. NON PRASMANAN - MINUMAN - MANUAL BREW (44-45)
+  {
+    id: 'kopi-tubruk-jawa',
+    name: 'Kopi Tubruk Jawa',
+    type: 'Non Prasmanan',
+    category: 'Minuman',
+    subcategory: 'Manual Brew',
+    price: 10000,
+    badge: null,
+    description:
+      'Seduhan kopi bubuk robusta-arabika tradisional khas pedesaan Jawa dengan aroma kuat dan autentik.',
+    image:
+      'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'kopi-vietnam-drip',
+    name: 'Kopi Vietnam Drip',
+    type: 'Non Prasmanan',
+    category: 'Minuman',
+    subcategory: 'Manual Brew',
+    price: 14000,
+    badge: null,
+    description:
+      'Kopi seduh perlahan dengan saringan phin di atas susu kental manis, menghasilkan rasa manis pekat yang khas.',
+    image:
+      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+  },
+];
+
+const DEFAULT_ORDER_HISTORY = [
+  {
+    code: 'KD-0120',
+    customerName: 'Andi',
+    orderType: 'Dine In',
+    paymentMethod: 'QRIS',
+    status: 'Closed Bill',
+    items: [
+      {
+        id: 'es-kopi-desa',
+        name: 'Es Kopi Desa',
+        type: 'Non Prasmanan',
+        price: 15000,
+        qty: 2,
+      },
+      {
+        id: 'tahu-walik',
+        name: 'Tahu Walik',
+        type: 'Non Prasmanan',
+        price: 11000,
+        qty: 1,
+      },
+    ],
+    subtotal: 41000,
+    tax: 4100,
+    total: 45100,
+    paidAt: '2026-12-25T09:30:00.000Z',
+  },
+  {
+    code: 'KD-0119',
+    customerName: 'Siti',
+    orderType: 'Take Away',
+    paymentMethod: 'Tunai',
+    status: 'Closed Bill',
+    items: [
+      {
+        id: 'nasi-goreng-jawa',
+        name: 'Nasi Goreng Jawa',
+        type: 'Non Prasmanan',
+        price: 25000,
+        qty: 1,
+      },
+    ],
+    subtotal: 25000,
+    tax: 2500,
+    total: 27500,
+    paidAt: '2026-12-25T09:10:00.000Z',
+  },
+  {
+    code: 'KD-0118',
+    customerName: 'Budi',
+    orderType: 'Dine In',
+    paymentMethod: 'Debit',
+    status: 'Closed Bill',
+    items: [
+      {
+        id: 'es-kopi-desa',
+        name: 'Es Kopi Desa',
+        type: 'Non Prasmanan',
+        price: 15000,
+        qty: 2,
+      },
+      {
+        id: 'ayam-goreng-kalasan',
+        name: 'Ayam Goreng Kalasan',
+        type: 'Prasmanan',
+        price: 18000,
+        qty: 1,
+      },
+    ],
+    subtotal: 48000,
+    tax: 4800,
+    total: 52800,
+    paidAt: '2026-12-25T08:45:00.000Z',
   },
 ];
 
@@ -173,12 +778,16 @@ const CATEGORIES = {
   'Non Prasmanan': ['Semua', 'Makanan Utama', 'Makanan Ringan', 'Minuman'],
 };
 
-const DRINK_SUBCATEGORIES = [
-  'Semua',
-  'Espresso Based',
-  'Milk Based',
-  'Manual Brew',
-];
+const SUBCATEGORIES = {
+  'Makanan Utama': [
+    'Semua',
+    'Makanan Khas Indonesia',
+    'Makanan Barat',
+    'Makanan Jepang',
+  ],
+  'Makanan Ringan': ['Semua', 'Camilan', 'Makanan Pembuka'],
+  Minuman: ['Semua', 'Espresso Based', 'Milk Based', 'Manual Brew'],
+};
 
 // ============================================================================
 // Application State
@@ -203,6 +812,10 @@ const state = {
   openBillAddedItems: [], // Item tambahan baru pada mode Tambah Pesanan Open Bill
   isAdditionalOrderModal: false, // Membedakan modal konfirmasi KS01 vs KS02
 
+  // Riwayat Pesanan State
+  historySearch: '',
+  detailHistoryCode: null,
+
   // Screen & Modal Flow
   screenStatus: null, // null | 'open_bill' | 'closed_bill'
   detailMenuId: null,
@@ -214,6 +827,7 @@ const state = {
   paymentMethod: 'Tunai',
   cashInput: 0,
   paymentSource: 'confirm', // 'confirm' | 'detail'
+  cardPaymentFailed: false,
 };
 
 // ============================================================================
@@ -247,6 +861,20 @@ function ensureDefaultOpenBillsSeeded() {
     }
     writeStorageArray(STORAGE_KEYS.OPEN_BILLS, merged);
     localStorage.setItem(STORAGE_KEYS.KS02_SEEDED, 'true');
+  }
+
+  const historySeeded = localStorage.getItem(STORAGE_KEYS.HISTORY_SEEDED);
+  const currentHistory = readStorageArray(STORAGE_KEYS.ORDER_HISTORY);
+  if (!historySeeded) {
+    const existingHistCodes = new Set(currentHistory.map((h) => h.code));
+    const mergedHistory = [...currentHistory];
+    for (const defH of DEFAULT_ORDER_HISTORY) {
+      if (!existingHistCodes.has(defH.code)) {
+        mergedHistory.push(defH);
+      }
+    }
+    writeStorageArray(STORAGE_KEYS.ORDER_HISTORY, mergedHistory);
+    localStorage.setItem(STORAGE_KEYS.HISTORY_SEEDED, 'true');
   }
 }
 
@@ -339,9 +967,12 @@ function getFilteredMenu() {
       return false;
     }
 
+    const activeSubs =
+      state.filterType === 'Non Prasmanan'
+        ? SUBCATEGORIES[state.filterCategory]
+        : null;
     if (
-      state.filterType === 'Non Prasmanan' &&
-      state.filterCategory === 'Minuman' &&
+      activeSubs &&
       state.filterSubcategory !== 'Semua' &&
       item.subcategory !== state.filterSubcategory
     ) {
@@ -511,12 +1142,14 @@ function openPaymentModal() {
   state.showPaymentModal = true;
   state.paymentSource = 'confirm';
   state.paymentMethod = 'Tunai';
+  state.cardPaymentFailed = false;
   state.cashInput = state.currentOrder.total;
   render();
 }
 
 function selectPaymentMethod(method) {
   state.paymentMethod = method;
+  state.cardPaymentFailed = false;
 
   if (method === 'QRIS' && state.currentOrder) {
     localStorage.setItem(
@@ -795,14 +1428,21 @@ function renderStatusScreen(type) {
   `;
 }
 
+function getBadgeHtml(badge, size = 'sm') {
+  if (!badge) return '';
+  const sizeClass = size === 'md' ? 'px-3 py-1 text-xs' : 'px-2.5 py-0.5 text-[11px]';
+  const colorClass =
+    badge === 'Signature'
+      ? 'bg-accent text-white'
+      : 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40';
+  return `<span class="inline-block rounded-full font-semibold ${sizeClass} ${colorClass}">${escapeHtml(
+    badge
+  )}</span>`;
+}
+
 function renderMenuCard(item) {
   const qty = getActiveMenuCartQty(item.id);
-  const badgeHtml = item.badge
-    ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${item.badge === 'Signature'
-      ? 'bg-accent text-white'
-      : 'bg-[#EAE8E1] text-ink-primary'
-    }">${escapeHtml(item.badge)}</span>`
-    : '';
+  const badgeHtml = getBadgeHtml(item.badge, 'sm');
 
   return `
     <article class="bg-surface border border-border rounded-xl p-3 flex flex-col justify-between shadow-sm hover:border-primary/40 transition">
@@ -865,8 +1505,10 @@ function renderMenuGridHtml(filtered) {
 function renderLeftMenuPanel() {
   const filtered = getFilteredMenu();
   const categories = CATEGORIES[state.filterType] || [];
-  const showSubcategories =
-    state.filterType === 'Non Prasmanan' && state.filterCategory === 'Minuman';
+  const subList =
+    state.filterType === 'Non Prasmanan'
+      ? SUBCATEGORIES[state.filterCategory] || null
+      : null;
 
   return `
     <section class="w-full md:w-[65%] flex flex-col h-full min-h-0 overflow-hidden p-5">
@@ -931,11 +1573,11 @@ function renderLeftMenuPanel() {
       .join('')}
       </div>
 
-      <!-- Baris 3 Filter (Subkategori Minuman) -->
-      ${showSubcategories
+      <!-- Baris 3 Filter (Subkategori) -->
+      ${subList
       ? `
         <div class="flex flex-wrap items-center gap-2 mb-4 shrink-0">
-          ${DRINK_SUBCATEGORIES.map((sub) => {
+          ${subList.map((sub) => {
         const active = state.filterSubcategory === sub;
         return `
               <button
@@ -1275,32 +1917,52 @@ function renderRightOrderPanel() {
 // ============================================================================
 
 function renderOpenBillListHtml(filteredBills) {
-  return filteredBills.length === 0
-    ? `
+  if (filteredBills.length === 0) {
+    const query = state.openBillSearch.trim();
+    if (query) {
+      return `
+        <div class="bg-surface border border-border rounded-xl p-10 text-center">
+          <p class="text-sm text-ink-secondary">
+            Tidak ada Open Bill atas nama '${escapeHtml(
+              query
+            )}'. Periksa ejaan, atau mulai
+            <button
+              onclick="resetTransaction()"
+              class="font-semibold text-ink-primary underline hover:text-primary cursor-pointer"
+            >
+              Transaksi Baru
+            </button>.
+          </p>
+        </div>
+      `;
+    }
+    return `
       <div class="bg-surface border border-border rounded-xl p-10 text-center">
-        <p class="text-sm font-semibold text-ink-primary mb-1">Tidak ada Open Bill ditemukan</p>
-        <p class="text-xs text-ink-secondary">Coba ubah kata kunci pencarian atau buat transaksi baru.</p>
+        <p class="text-sm font-semibold text-ink-primary mb-1">Belum ada Open Bill berjalan</p>
+        <p class="text-xs text-ink-secondary">Silakan mulai <button onclick="resetTransaction()" class="font-semibold text-primary underline cursor-pointer">Transaksi Baru</button>.</p>
       </div>
-    `
-    : `
-      <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
-        ${filteredBills
-      .map(
-        (b) => `
+    `;
+  }
+
+  return `
+    <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
+      ${filteredBills
+        .map(
+          (b) => `
           <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-cream/50 transition">
             <div>
               <p class="text-sm font-semibold text-ink-primary">${escapeHtml(
-          b.customerName
-        )}</p>
+                b.customerName
+              )}</p>
               <p class="text-xs text-ink-secondary mt-0.5">${escapeHtml(
-          b.code
-        )} · ${escapeHtml(b.orderType)}</p>
+                b.code
+              )} · ${escapeHtml(b.orderType)}</p>
             </div>
 
             <div class="flex items-center justify-between sm:justify-end gap-4">
               <span class="text-sm font-bold text-ink-primary">${formatRupiah(
-          b.total
-        )}</span>
+                b.total
+              )}</span>
               <div class="flex items-center gap-2">
                 <button
                   onclick="openBillDetailModal('${escapeHtml(b.code)}')"
@@ -1318,10 +1980,10 @@ function renderOpenBillListHtml(filteredBills) {
             </div>
           </div>
         `
-      )
-      .join('')}
-      </div>
-    `;
+        )
+        .join('')}
+    </div>
+  `;
 }
 
 function getFilteredOpenBills() {
@@ -1375,12 +2037,7 @@ function renderOpenBillListPage() {
 }
 
 function renderReadOnlyMenuCard(item) {
-  const badgeHtml = item.badge
-    ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${item.badge === 'Signature'
-      ? 'bg-accent text-white'
-      : 'bg-[#EAE8E1] text-ink-primary'
-    }">${escapeHtml(item.badge)}</span>`
-    : '';
+  const badgeHtml = getBadgeHtml(item.badge, 'sm');
 
   return `
     <article class="bg-surface border border-border rounded-xl p-3.5 flex flex-col justify-between shadow-sm hover:border-primary/40 transition">
@@ -1435,14 +2092,16 @@ function renderDaftarMenuGridHtml(filtered) {
 function renderDaftarMenuPage() {
   const filtered = getFilteredMenu();
   const categories = CATEGORIES[state.filterType] || [];
-  const showSubcategories =
-    state.filterType === 'Non Prasmanan' && state.filterCategory === 'Minuman';
+  const subList =
+    state.filterType === 'Non Prasmanan'
+      ? SUBCATEGORIES[state.filterCategory] || null
+      : null;
 
   const breadcrumbParts = [state.filterType];
   if (state.filterCategory !== 'Semua') {
     breadcrumbParts.push(state.filterCategory);
   }
-  if (showSubcategories && state.filterSubcategory !== 'Semua') {
+  if (subList && state.filterSubcategory !== 'Semua') {
     breadcrumbParts.push(state.filterSubcategory);
   }
   const breadcrumbText = breadcrumbParts.join('  ›  ');
@@ -1517,11 +2176,11 @@ function renderDaftarMenuPage() {
       .join('')}
         </div>
 
-        <!-- Baris 3 Filter (Subkategori Minuman) -->
-        ${showSubcategories
+        <!-- Baris 3 Filter (Subkategori) -->
+        ${subList
       ? `
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            ${DRINK_SUBCATEGORIES.map((sub) => {
+            ${subList.map((sub) => {
         const active = state.filterSubcategory === sub;
         return `
                 <button
@@ -1554,6 +2213,98 @@ function renderDaftarMenuPage() {
   `;
 }
 
+function getFilteredHistory() {
+  const allHistory = readStorageArray(STORAGE_KEYS.ORDER_HISTORY);
+  const q = state.historySearch.trim().toLowerCase();
+  return q
+    ? allHistory.filter(
+        (h) =>
+          h.customerName.toLowerCase().includes(q) ||
+          h.code.toLowerCase().includes(q)
+      )
+    : allHistory;
+}
+
+function renderRiwayatListHtml(history) {
+  if (history.length === 0) {
+    const q = state.historySearch.trim();
+    return `
+      <div class="bg-surface border border-border rounded-xl p-10 text-center">
+        <p class="text-sm font-semibold text-ink-primary mb-1">
+          ${q ? `Tidak ada riwayat pesanan atas nama '${escapeHtml(q)}'` : 'Belum ada riwayat transaksi selesai'}
+        </p>
+        <p class="text-xs text-ink-secondary">Transaksi yang telah dilunasi (Closed Bill) akan muncul di sini.</p>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
+      ${history
+        .map(
+          (h) => `
+        <button
+          onclick="openHistoryDetailModal('${escapeHtml(h.code)}')"
+          class="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-cream/60 transition cursor-pointer"
+        >
+          <div>
+            <p class="text-sm font-semibold text-ink-primary">${escapeHtml(
+              h.customerName
+            )}</p>
+            <p class="text-xs text-ink-secondary mt-0.5">${escapeHtml(
+              h.code
+            )} · ${escapeHtml(h.orderType)} · ${escapeHtml(
+            h.paymentMethod || 'Tunai'
+          )}</p>
+          </div>
+          <span class="text-sm font-bold text-ink-primary shrink-0">${formatRupiah(
+            h.total
+          )}</span>
+        </button>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+}
+
+function renderRiwayatPesananPage() {
+  const filteredHistory = getFilteredHistory();
+
+  return `
+    <main class="flex-1 p-6 overflow-y-auto custom-scroll">
+      <div class="w-full">
+        <h1 class="text-xl font-extrabold text-ink-primary mb-4">Riwayat Pesanan</h1>
+
+        <!-- Search Bar: Cari berdasarkan Nama Pelanggan -->
+        <div class="relative mb-5">
+          <svg
+            class="w-4 h-4 text-ink-secondary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="history-search-input"
+            type="text"
+            value="${escapeHtml(state.historySearch)}"
+            oninput="setHistorySearch(this.value)"
+            placeholder="Cari berdasarkan Nama Pelanggan"
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface border border-border text-sm text-ink-primary placeholder:text-ink-secondary focus:outline-none focus:border-primary transition"
+          />
+        </div>
+
+        <div id="riwayat-list-container">
+          ${renderRiwayatListHtml(filteredHistory)}
+        </div>
+      </div>
+    </main>
+  `;
+}
+
 function renderSecondaryTab() {
   if (state.activeNav === 'Open Bill') {
     if (state.editingOpenBill) {
@@ -1571,42 +2322,7 @@ function renderSecondaryTab() {
     return renderDaftarMenuPage();
   }
 
-  const history = readStorageArray(STORAGE_KEYS.ORDER_HISTORY);
-  return `
-    <main class="flex-1 p-6 overflow-y-auto custom-scroll">
-      <div class="max-w-4xl mx-auto">
-        <h1 class="text-lg font-bold text-ink-primary mb-1">Riwayat Pesanan</h1>
-        <p class="text-xs text-ink-secondary mb-5">Transaksi yang sudah berstatus Closed Bill.</p>
-        ${history.length === 0
-      ? `<div class="bg-surface border border-border rounded-xl p-10 text-center text-sm text-ink-secondary">Belum ada riwayat transaksi selesai.</div>`
-      : `<div class="space-y-3">
-                ${history
-        .map(
-          (h) => `
-                  <div class="bg-surface border border-border rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                      <p class="text-sm font-bold text-ink-primary">${escapeHtml(
-            h.code
-          )} · ${escapeHtml(h.customerName)}</p>
-                      <p class="text-xs text-ink-secondary">${escapeHtml(
-            h.orderType
-          )} · Metode: ${escapeHtml(h.paymentMethod || 'Tunai')}</p>
-                    </div>
-                    <div class="text-right">
-                      <p class="text-sm font-extrabold text-ink-primary">${formatRupiah(
-            h.total
-          )}</p>
-                      <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary/10 text-primary">Closed Bill</span>
-                    </div>
-                  </div>
-                `
-        )
-        .join('')}
-              </div>`
-    }
-      </div>
-    </main>
-  `;
+  return renderRiwayatPesananPage();
 }
 
 // ============================================================================
@@ -1624,12 +2340,7 @@ function renderModals() {
       return;
     }
 
-    const badgeHtml = menu.badge
-      ? `<span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 ${menu.badge === 'Signature'
-        ? 'bg-accent text-white'
-        : 'bg-[#EAE8E1] text-ink-primary'
-      }">${escapeHtml(menu.badge)}</span>`
-      : '';
+    const badgeHtml = getBadgeHtml(menu.badge, 'md');
 
     modalRoot.innerHTML = `
       <div class="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="closeDetailModal()">
@@ -1647,7 +2358,7 @@ function renderModals() {
               <h2 class="text-xl font-bold text-ink-primary mb-2">${escapeHtml(
       menu.name
     )}</h2>
-              ${badgeHtml}
+              ${badgeHtml ? `<div class="mb-3">${badgeHtml}</div>` : ''}
               <p class="text-sm text-ink-secondary leading-relaxed mb-4">${escapeHtml(
       menu.description
     )}</p>
@@ -1664,6 +2375,92 @@ function renderModals() {
               </button>
             </div>
           </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Modal Lihat Detail Riwayat Pesanan (Closed Bill - Hal. 30)
+  if (state.detailHistoryCode) {
+    const history = readStorageArray(STORAGE_KEYS.ORDER_HISTORY);
+    const h = history.find((item) => item.code === state.detailHistoryCode);
+    if (!h) {
+      modalRoot.innerHTML = '';
+      return;
+    }
+
+    modalRoot.innerHTML = `
+      <div class="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="closeHistoryDetailModal()">
+        <div class="bg-surface border border-border rounded-xl max-w-lg w-full p-6 shadow-xl" onclick="event.stopPropagation()">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-ink-primary">${escapeHtml(
+      h.customerName
+    )}</h2>
+              <p class="text-xs text-ink-secondary">${escapeHtml(
+      h.code
+    )} · ${escapeHtml(h.orderType)} · ${escapeHtml(
+      h.paymentMethod || 'Tunai'
+    )}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary/10 text-primary border border-primary/30">
+              Closed Bill
+            </span>
+          </div>
+
+          <div class="divide-y divide-border mb-4 max-h-56 overflow-y-auto custom-scroll">
+            ${(h.items || [])
+        .map(
+          (item) => `
+              <div class="py-2.5 flex items-center justify-between text-sm">
+                <div>
+                  <p class="font-semibold text-ink-primary">${escapeHtml(
+            item.name
+          )}</p>
+                  <p class="text-[11px] text-ink-secondary">${escapeHtml(
+            item.type
+          )}</p>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span class="text-xs text-ink-secondary font-semibold">${item.qty}×</span>
+                  <span class="font-bold text-ink-primary w-20 text-right">${formatRupiah(
+            item.price * item.qty
+          )}</span>
+                </div>
+              </div>
+            `
+        )
+        .join('')}
+          </div>
+
+          <div class="space-y-1.5 pt-3 border-t border-border mb-5">
+            <div class="flex items-center justify-between text-xs text-ink-secondary">
+              <span>Total Harga Menu</span>
+              <span class="font-semibold text-ink-primary">${formatRupiah(
+          h.subtotal
+        )}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-ink-secondary">
+              <span>Pajak (10%)</span>
+              <span class="font-semibold text-ink-primary">${formatRupiah(
+          h.tax
+        )}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-border">
+              <span class="text-sm font-bold text-ink-primary">Total Bayar</span>
+              <span class="text-lg font-extrabold text-ink-primary">${formatRupiah(
+          h.total
+        )}</span>
+            </div>
+          </div>
+
+          <button
+            onclick="closeHistoryDetailModal()"
+            class="w-full py-3 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition cursor-pointer"
+          >
+            Tutup
+          </button>
         </div>
       </div>
     `;
@@ -1981,12 +2778,22 @@ function renderModals() {
                 />
               </div>
 
-              <div class="flex items-center justify-between pt-3 border-t border-border">
-                <span class="text-sm font-medium text-ink-secondary">Kembalian</span>
-                <span id="cash-change-display" class="text-lg font-extrabold ${change >= 0 ? 'text-ink-primary' : 'text-red-600'
-        }">
-                  ${change >= 0 ? formatRupiah(change) : 'Nominal kurang'}
-                </span>
+              <div id="cash-change-section" class="pt-3 border-t border-border">
+                ${change >= 0
+          ? `
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-ink-secondary">Kembalian</span>
+                    <span class="text-lg font-extrabold text-ink-primary">${formatRupiah(
+              change
+            )}</span>
+                  </div>
+                `
+          : `
+                  <p class="text-sm font-semibold text-red-600">
+                    Uang yang Dibayarkan kurang ${formatRupiah(o.total - state.cashInput)}
+                  </p>
+                `
+        }
               </div>
             </div>
           `
@@ -2018,15 +2825,39 @@ function renderModals() {
             </div>
           `
           : `
-            <div class="py-6 px-4 rounded-xl bg-cream border border-border text-center">
-              <p class="text-sm font-semibold text-ink-primary mb-1">
-                Pembayaran Kartu ${state.paymentMethod}
-              </p>
-              <p class="text-xs text-ink-secondary">
-                Silakan proses kartu pada mesin EDC sebesar ${formatRupiah(
-            o.total
-          )}, lalu klik tombol <strong>Bayar</strong>.
-              </p>
+            <div class="py-5 px-4 rounded-xl ${state.cardPaymentFailed
+          ? 'bg-red-50/70 border border-red-200'
+          : 'bg-cream border border-border'
+        } text-center space-y-3">
+              ${state.cardPaymentFailed
+          ? `
+                <p class="text-sm font-semibold text-red-600">
+                  Pembayaran ${state.paymentMethod} gagal. Coba lagi atau pilih metode lain.
+                </p>
+                <button
+                  onclick="retryCardPayment()"
+                  class="px-3.5 py-1.5 rounded-lg border border-red-200 bg-surface hover:bg-red-50 text-xs font-semibold text-red-600 transition cursor-pointer"
+                >
+                  Coba Lagi
+                </button>
+              `
+          : `
+                <div>
+                  <p class="text-sm font-semibold text-ink-primary mb-1">
+                    Tempelkan atau masukkan kartu pada mesin EDC.
+                  </p>
+                  <p class="text-xs text-ink-secondary">
+                    Pembayaran akan diproses lewat ${state.paymentMethod}.
+                  </p>
+                </div>
+                <button
+                  onclick="simulateCardFail()"
+                  class="px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-cream text-[11px] font-semibold text-ink-secondary transition cursor-pointer"
+                >
+                  Simulasikan Gagal
+                </button>
+              `
+        }
             </div>
           `
       }
@@ -2107,6 +2938,34 @@ window.setOpenBillSearch = function (val) {
   if (listContainer) {
     listContainer.innerHTML = renderOpenBillListHtml(getFilteredOpenBills());
   }
+};
+
+window.setHistorySearch = function (val) {
+  state.historySearch = val;
+  const listContainer = document.getElementById('riwayat-list-container');
+  if (listContainer) {
+    listContainer.innerHTML = renderRiwayatListHtml(getFilteredHistory());
+  }
+};
+
+window.openHistoryDetailModal = function (code) {
+  state.detailHistoryCode = code;
+  renderModals();
+};
+
+window.closeHistoryDetailModal = function () {
+  state.detailHistoryCode = null;
+  renderModals();
+};
+
+window.simulateCardFail = function () {
+  state.cardPaymentFailed = true;
+  renderModals();
+};
+
+window.retryCardPayment = function () {
+  state.cardPaymentFailed = false;
+  renderModals();
 };
 
 window.setFilterType = function (type) {
@@ -2215,12 +3074,23 @@ function updatePaymentCashUI() {
     input.value = 'Rp ' + state.cashInput.toLocaleString('id-ID');
   }
 
-  const changeEl = document.getElementById('cash-change-display');
-  if (changeEl) {
-    changeEl.textContent = change >= 0 ? formatRupiah(change) : 'Nominal kurang';
-    changeEl.className = `text-lg font-extrabold ${
-      change >= 0 ? 'text-ink-primary' : 'text-red-600'
-    }`;
+  const changeSection = document.getElementById('cash-change-section');
+  if (changeSection) {
+    changeSection.innerHTML =
+      change >= 0
+        ? `
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-ink-secondary">Kembalian</span>
+          <span class="text-lg font-extrabold text-ink-primary">${formatRupiah(
+            change
+          )}</span>
+        </div>
+      `
+        : `
+        <p class="text-sm font-semibold text-red-600">
+          Uang yang Dibayarkan kurang ${formatRupiah(o.total - state.cashInput)}
+        </p>
+      `;
   }
 
   const payBtn = document.getElementById('pay-submit-btn');
