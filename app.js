@@ -496,6 +496,11 @@ function saveAsOpenBill() {
   state.showConfirmModal = false;
   state.editingOpenBill = null;
   state.openBillAddedItems = [];
+  state.cart = [];
+  state.customerName = '';
+  state.orderType = 'Dine In';
+  state.currentOrder = null;
+  state.isAdditionalOrderModal = false;
   state.screenStatus = 'open_bill';
   render();
 }
@@ -570,6 +575,11 @@ function completePayment() {
   state.showPaymentModal = false;
   state.editingOpenBill = null;
   state.openBillAddedItems = [];
+  state.cart = [];
+  state.customerName = '';
+  state.orderType = 'Dine In';
+  state.currentOrder = null;
+  state.isAdditionalOrderModal = false;
   state.screenStatus = 'closed_bill';
   render();
 }
@@ -657,9 +667,7 @@ function renderCustomerView() {
                   <rect x="54" y="84" width="14" height="8"/>
                   <rect x="74" y="82" width="18" height="10"/>
                 </svg>
-                <span class="text-xs font-semibold text-ink-secondary mt-3">Kode QRIS · ${escapeHtml(
-        qrisData.orderCode
-      )}</span>
+                <span class="text-xs font-semibold text-ink-secondary mt-3">Kode QRIS</span>
               </div>
 
               <p class="text-sm text-ink-secondary mb-5">Pindai kode QRIS untuk membayar.</p>
@@ -776,34 +784,12 @@ function renderStatusScreen(type) {
           ${badgeText}
         </div>
 
-        ${state.currentOrder
-      ? `<p class="text-xs text-ink-secondary mb-5">${escapeHtml(
-        state.currentOrder.code
-      )} · ${escapeHtml(state.currentOrder.customerName)} · ${formatRupiah(
-        state.currentOrder.total
-      )}</p>`
-      : ''
-    }
-
-        <div class="space-y-2.5">
-          <button
-            onclick="resetTransaction()"
-            class="w-full py-3.5 px-5 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm transition cursor-pointer"
-          >
-            Transaksi Baru
-          </button>
-          ${isOpenBill
-      ? `
-            <button
-              onclick="setActiveNav('Open Bill')"
-              class="w-full py-2.5 px-5 rounded-xl border border-border bg-surface hover:bg-cream text-ink-primary font-semibold text-xs transition cursor-pointer"
-            >
-              Lihat Daftar Open Bill
-            </button>
-          `
-      : ''
-    }
-        </div>
+        <button
+          onclick="resetTransaction()"
+          class="w-full py-3.5 px-5 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm transition cursor-pointer"
+        >
+          Transaksi Baru
+        </button>
       </div>
     </main>
   `;
@@ -861,6 +847,21 @@ function renderMenuCard(item) {
   `;
 }
 
+function renderMenuGridHtml(filtered) {
+  return filtered.length > 0
+    ? `
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 pb-4">
+        ${filtered.map(renderMenuCard).join('')}
+      </div>
+    `
+    : `
+      <div class="h-48 flex flex-col items-center justify-center text-center bg-surface border border-border rounded-xl p-6">
+        <p class="text-sm font-semibold text-ink-primary mb-1">Menu tidak ditemukan</p>
+        <p class="text-xs text-ink-secondary">Coba ubah filter kategori atau kata kunci pencarian.</p>
+      </div>
+    `;
+}
+
 function renderLeftMenuPanel() {
   const filtered = getFilteredMenu();
   const categories = CATEGORIES[state.filterType] || [];
@@ -868,7 +869,7 @@ function renderLeftMenuPanel() {
     state.filterType === 'Non Prasmanan' && state.filterCategory === 'Minuman';
 
   return `
-    <section class="w-full lg:w-[65%] flex flex-col h-full overflow-hidden p-5">
+    <section class="w-full md:w-[65%] flex flex-col h-full min-h-0 overflow-hidden p-5">
       <!-- Search Bar -->
       <div class="relative mb-4 shrink-0">
         <svg
@@ -954,20 +955,8 @@ function renderLeftMenuPanel() {
     }
 
       <!-- Grid Kartu Menu -->
-      <div class="flex-1 overflow-y-auto custom-scroll pr-1">
-        ${filtered.length > 0
-      ? `
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 pb-4">
-            ${filtered.map(renderMenuCard).join('')}
-          </div>
-        `
-      : `
-          <div class="h-48 flex flex-col items-center justify-center text-center bg-surface border border-border rounded-xl p-6">
-            <p class="text-sm font-semibold text-ink-primary mb-1">Menu tidak ditemukan</p>
-            <p class="text-xs text-ink-secondary">Coba ubah filter kategori atau kata kunci pencarian.</p>
-          </div>
-        `
-    }
+      <div id="menu-grid-container" class="flex-1 overflow-y-auto custom-scroll pr-1 min-h-0">
+        ${renderMenuGridHtml(filtered)}
       </div>
     </section>
   `;
@@ -986,32 +975,32 @@ function renderRightOrderPanel() {
     const hasChanges = state.openBillAddedItems.length > 0;
 
     return `
-      <aside class="w-full lg:w-[35%] bg-surface border-t lg:border-t-0 lg:border-l border-border flex flex-col h-full">
+      <aside class="w-full md:w-[35%] bg-surface border-t md:border-t-0 md:border-l border-border flex flex-col h-full min-h-0">
         <!-- Header Open Bill -->
         <div class="p-5 border-b border-border shrink-0">
-          <div class="flex items-start justify-between gap-2 mb-1">
-            <h2 class="text-lg font-extrabold text-ink-primary leading-tight">${escapeHtml(
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="text-lg font-extrabold text-ink-primary leading-tight truncate">${escapeHtml(
       ob.customerName
     )}</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accent/10 text-accent border border-accent/30 shrink-0">
-              Open Bill
-            </span>
-          </div>
-          <div class="flex items-center justify-between">
-            <p class="text-xs text-ink-secondary">${escapeHtml(ob.code)} · ${escapeHtml(
-      ob.orderType
-    )}</p>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accent/10 text-accent border border-accent/30 shrink-0">
+                Open Bill
+              </span>
+            </div>
             <button
               onclick="cancelEditOpenBill()"
-              class="text-xs font-semibold text-primary hover:underline cursor-pointer"
+              class="px-2.5 py-1 rounded-lg border border-border bg-surface hover:bg-cream text-xs font-semibold text-ink-primary transition cursor-pointer shrink-0"
             >
               ← Kembali
             </button>
           </div>
+          <p class="text-xs text-ink-secondary">${escapeHtml(ob.code)} · ${escapeHtml(
+      ob.orderType
+    )}</p>
         </div>
 
         <!-- Daftar Item: Item Lama Terkunci + Item Baru -->
-        <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-2.5">
+        <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-2.5 min-h-0">
           <!-- Item Lama Terkunci (Asumsi 5) -->
           ${ob.items
         .map(
@@ -1023,7 +1012,7 @@ function renderRightOrderPanel() {
           )}</p>
                 <p class="text-[11px] text-ink-secondary">${escapeHtml(
             item.type
-          )} · <span class="font-medium text-ink-primary/70">Sudah dikonfirmasi</span></p>
+          )}</p>
               </div>
               <div class="flex items-center gap-3 shrink-0">
                 <span class="text-xs font-bold text-ink-secondary">${item.qty}×</span>
@@ -1048,9 +1037,9 @@ function renderRightOrderPanel() {
                     <p class="text-sm font-bold text-ink-primary truncate">${escapeHtml(
               item.name
             )}</p>
-                    <p class="text-[11px] text-accent font-medium">${escapeHtml(
+                    <p class="text-[11px] text-ink-secondary">${escapeHtml(
               item.type
-            )} · Tambahan baru</p>
+            )}</p>
                   </div>
 
                   <div class="flex items-center gap-2 shrink-0">
@@ -1080,7 +1069,7 @@ function renderRightOrderPanel() {
 
                   <button
                     onclick="removeFromCart('${item.id}')"
-                    class="p-1.5 rounded-lg border border-border text-ink-secondary hover:text-red-600 hover:border-red-200 transition cursor-pointer shrink-0"
+                    class="p-1.5 rounded-lg border border-red-200 bg-red-50/60 text-red-600 hover:bg-red-100 transition cursor-pointer shrink-0"
                     aria-label="Hapus item"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -1141,7 +1130,7 @@ function renderRightOrderPanel() {
   const canConfirm = state.cart.length > 0 && state.customerName.trim().length > 0;
 
   return `
-    <aside class="w-full lg:w-[35%] bg-surface border-t lg:border-t-0 lg:border-l border-border flex flex-col h-full">
+    <aside class="w-full md:w-[35%] bg-surface border-t md:border-t-0 md:border-l border-border flex flex-col h-full min-h-0">
       <!-- Header Form (Jenis Transaksi & Nama Pelanggan) -->
       <div class="p-5 border-b border-border shrink-0">
         <p class="text-xs font-bold text-ink-primary mb-2">Jenis Transaksi Pesanan</p>
@@ -1178,7 +1167,7 @@ function renderRightOrderPanel() {
       </div>
 
       <!-- Daftar Item Pesanan -->
-      <div class="flex-1 overflow-y-auto custom-scroll p-5">
+      <div class="flex-1 overflow-y-auto custom-scroll p-5 min-h-0">
         ${state.cart.length === 0
       ? `
           <div class="h-full min-h-[160px] flex items-center justify-center">
@@ -1225,7 +1214,7 @@ function renderRightOrderPanel() {
 
                 <button
                   onclick="removeFromCart('${item.id}')"
-                  class="p-1.5 rounded-lg border border-border text-ink-secondary hover:text-red-600 hover:border-red-200 transition cursor-pointer shrink-0"
+                  class="p-1.5 rounded-lg border border-red-200 bg-red-50/60 text-red-600 hover:bg-red-100 transition cursor-pointer shrink-0"
                   aria-label="Hapus item"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -1266,6 +1255,7 @@ function renderRightOrderPanel() {
     }
 
         <button
+          id="confirm-order-btn"
           onclick="confirmOrder()"
           ${canConfirm ? '' : 'disabled'}
           class="w-full py-3.5 px-4 rounded-xl text-sm font-bold transition ${canConfirm
@@ -1284,20 +1274,74 @@ function renderRightOrderPanel() {
 // Secondary Nav Tabs (Open Bill KS02, Daftar Menu, Riwayat Pesanan)
 // ============================================================================
 
-function renderOpenBillListPage() {
+function renderOpenBillListHtml(filteredBills) {
+  return filteredBills.length === 0
+    ? `
+      <div class="bg-surface border border-border rounded-xl p-10 text-center">
+        <p class="text-sm font-semibold text-ink-primary mb-1">Tidak ada Open Bill ditemukan</p>
+        <p class="text-xs text-ink-secondary">Coba ubah kata kunci pencarian atau buat transaksi baru.</p>
+      </div>
+    `
+    : `
+      <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
+        ${filteredBills
+      .map(
+        (b) => `
+          <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-cream/50 transition">
+            <div>
+              <p class="text-sm font-semibold text-ink-primary">${escapeHtml(
+          b.customerName
+        )}</p>
+              <p class="text-xs text-ink-secondary mt-0.5">${escapeHtml(
+          b.code
+        )} · ${escapeHtml(b.orderType)}</p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+              <span class="text-sm font-bold text-ink-primary">${formatRupiah(
+          b.total
+        )}</span>
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="openBillDetailModal('${escapeHtml(b.code)}')"
+                  class="px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-cream text-ink-primary text-xs font-semibold transition cursor-pointer"
+                >
+                  Lihat Detail
+                </button>
+                <button
+                  onclick="startAddOrderToOpenBill('${escapeHtml(b.code)}')"
+                  class="px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Tambah Pesanan
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+      )
+      .join('')}
+      </div>
+    `;
+}
+
+function getFilteredOpenBills() {
   const allBills = readStorageArray(STORAGE_KEYS.OPEN_BILLS);
   const q = state.openBillSearch.trim().toLowerCase();
-  const filteredBills = q
+  return q
     ? allBills.filter(
       (b) =>
         b.customerName.toLowerCase().includes(q) ||
         b.code.toLowerCase().includes(q)
     )
     : allBills;
+}
+
+function renderOpenBillListPage() {
+  const filteredBills = getFilteredOpenBills();
 
   return `
     <main class="flex-1 p-6 overflow-y-auto custom-scroll">
-      <div class="max-w-5xl mx-auto">
+      <div class="w-full">
         <h1 class="text-xl font-extrabold text-ink-primary mb-4">Open Bill</h1>
 
         <!-- Search Bar: Cari berdasarkan Nama Pelanggan -->
@@ -1322,54 +1366,9 @@ function renderOpenBillListPage() {
         </div>
 
         <!-- Daftar Baris Open Bill -->
-        ${filteredBills.length === 0
-      ? `
-          <div class="bg-surface border border-border rounded-xl p-10 text-center">
-            <p class="text-sm font-semibold text-ink-primary mb-1">Tidak ada Open Bill ditemukan</p>
-            <p class="text-xs text-ink-secondary">Coba ubah kata kunci pencarian atau buat transaksi baru.</p>
-          </div>
-        `
-      : `
-          <div class="bg-surface border border-border rounded-xl divide-y divide-border overflow-hidden shadow-sm">
-            ${filteredBills
-        .map(
-          (b) => `
-              <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-cream/50 transition">
-                <div>
-                  <p class="text-sm font-semibold text-ink-primary">${escapeHtml(
-            b.customerName
-          )}</p>
-                  <p class="text-xs text-ink-secondary mt-0.5">${escapeHtml(
-            b.code
-          )} · ${escapeHtml(b.orderType)}</p>
-                </div>
-
-                <div class="flex items-center justify-between sm:justify-end gap-4">
-                  <span class="text-sm font-bold text-ink-primary">${formatRupiah(
-            b.total
-          )}</span>
-                  <div class="flex items-center gap-2">
-                    <button
-                      onclick="openBillDetailModal('${escapeHtml(b.code)}')"
-                      class="px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-cream text-ink-primary text-xs font-semibold transition cursor-pointer"
-                    >
-                      Lihat Detail
-                    </button>
-                    <button
-                      onclick="startAddOrderToOpenBill('${escapeHtml(b.code)}')"
-                      class="px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-semibold transition cursor-pointer"
-                    >
-                      Tambah Pesanan
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `
-        )
-        .join('')}
-          </div>
-        `
-    }
+        <div id="open-bill-list-container">
+          ${renderOpenBillListHtml(filteredBills)}
+        </div>
       </div>
     </main>
   `;
@@ -1418,6 +1417,21 @@ function renderReadOnlyMenuCard(item) {
   `;
 }
 
+function renderDaftarMenuGridHtml(filtered) {
+  return filtered.length > 0
+    ? `
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pb-6">
+        ${filtered.map(renderReadOnlyMenuCard).join('')}
+      </div>
+    `
+    : `
+      <div class="h-48 flex flex-col items-center justify-center text-center bg-surface border border-border rounded-xl p-6">
+        <p class="text-sm font-semibold text-ink-primary mb-1">Menu tidak ditemukan</p>
+        <p class="text-xs text-ink-secondary">Coba ubah filter kategori atau kata kunci pencarian.</p>
+      </div>
+    `;
+}
+
 function renderDaftarMenuPage() {
   const filtered = getFilteredMenu();
   const categories = CATEGORIES[state.filterType] || [];
@@ -1434,8 +1448,8 @@ function renderDaftarMenuPage() {
   const breadcrumbText = breadcrumbParts.join('  ›  ');
 
   return `
-    <main class="flex-1 p-6 overflow-y-auto custom-scroll">
-      <div class="max-w-6xl mx-auto">
+    <main class="flex-1 p-5 md:p-6 overflow-y-auto custom-scroll">
+      <div class="w-full">
         <!-- Header Halaman + Search Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
@@ -1532,19 +1546,9 @@ function renderDaftarMenuPage() {
     )}</p>
 
         <!-- Grid Kartu Menu Baca-Saja -->
-        ${filtered.length > 0
-      ? `
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pb-6">
-            ${filtered.map(renderReadOnlyMenuCard).join('')}
-          </div>
-        `
-      : `
-          <div class="h-48 flex flex-col items-center justify-center text-center bg-surface border border-border rounded-xl p-6">
-            <p class="text-sm font-semibold text-ink-primary mb-1">Menu tidak ditemukan</p>
-            <p class="text-xs text-ink-secondary">Coba ubah filter kategori atau kata kunci pencarian.</p>
-          </div>
-        `
-    }
+        <div id="daftar-menu-grid-container">
+          ${renderDaftarMenuGridHtml(filtered)}
+        </div>
       </div>
     </main>
   `;
@@ -1554,7 +1558,7 @@ function renderSecondaryTab() {
   if (state.activeNav === 'Open Bill') {
     if (state.editingOpenBill) {
       return `
-        <main class="flex-1 flex flex-col lg:flex-row lg:h-[calc(100vh-57px)] overflow-hidden">
+        <main class="flex-1 flex flex-col md:flex-row md:h-[calc(100vh-57px)] overflow-hidden min-h-0">
           ${renderLeftMenuPanel()}
           ${renderRightOrderPanel()}
         </main>
@@ -1735,18 +1739,12 @@ function renderModals() {
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-2 gap-3">
             <button
               onclick="closeOpenBillDetailModal()"
               class="py-2.5 px-3 rounded-xl border border-border bg-surface hover:bg-cream text-ink-primary text-xs font-semibold transition cursor-pointer"
             >
               Tutup
-            </button>
-            <button
-              onclick="startAddOrderToOpenBill('${escapeHtml(ob.code)}')"
-              class="py-2.5 px-3 rounded-xl border border-primary text-primary hover:bg-primary/5 text-xs font-semibold transition cursor-pointer"
-            >
-              Tambah Pesanan
             </button>
             <button
               onclick="payOpenBill('${escapeHtml(ob.code)}')"
@@ -1907,6 +1905,7 @@ function renderModals() {
               Total Bayar ${formatRupiah(o.total)}
             </span>
             <button
+              id="pay-submit-btn"
               onclick="completePayment()"
               ${canPay ? '' : 'disabled'}
               class="px-4 py-1.5 rounded-lg text-xs font-semibold transition ${canPay
@@ -1918,7 +1917,7 @@ function renderModals() {
             </button>
           </div>
 
-          <p class="text-center text-xs text-ink-secondary mb-5">
+          <p class="text-left text-xs text-ink-secondary mb-5">
             ${escapeHtml(o.customerName)} · ${escapeHtml(o.code)} · ${escapeHtml(
         o.orderType
       )}
@@ -1952,7 +1951,7 @@ function renderModals() {
         ? `
             <div>
               <p class="text-xs font-bold text-ink-primary mb-2">Uang yang Dibayarkan</p>
-              <div class="flex flex-wrap gap-2 mb-3">
+              <div id="quick-cash-buttons" class="flex flex-wrap gap-2 mb-3">
                 ${quickCash
           .map((opt) => {
             const active = state.cashInput === opt.amount;
@@ -1971,22 +1970,20 @@ function renderModals() {
           .join('')}
               </div>
 
-              <div class="relative mb-4">
-                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-ink-secondary">Rp</span>
+              <div class="mb-4">
                 <input
                   id="cash-amount-input"
-                  type="number"
-                  min="0"
-                  step="500"
-                  value="${state.cashInput}"
-                  oninput="setCashInput(Number(this.value))"
-                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-border text-right text-sm font-bold text-ink-primary focus:outline-none focus:border-primary"
+                  type="text"
+                  inputmode="numeric"
+                  value="Rp ${state.cashInput.toLocaleString('id-ID')}"
+                  oninput="setCashInputFromText(this.value)"
+                  class="w-full px-4 py-2.5 rounded-xl bg-surface border border-border text-right text-sm font-bold text-ink-primary focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div class="flex items-center justify-between pt-3 border-t border-border">
                 <span class="text-sm font-medium text-ink-secondary">Kembalian</span>
-                <span class="text-lg font-extrabold ${change >= 0 ? 'text-ink-primary' : 'text-red-600'
+                <span id="cash-change-display" class="text-lg font-extrabold ${change >= 0 ? 'text-ink-primary' : 'text-red-600'
         }">
                   ${change >= 0 ? formatRupiah(change) : 'Nominal kurang'}
                 </span>
@@ -2063,7 +2060,7 @@ function render() {
     bodyHtml = renderSecondaryTab();
   } else {
     bodyHtml = `
-      <main class="flex-1 flex flex-col lg:flex-row lg:h-[calc(100vh-57px)] overflow-hidden">
+      <main class="flex-1 flex flex-col md:flex-row md:h-[calc(100vh-57px)] overflow-hidden min-h-0">
         ${renderLeftMenuPanel()}
         ${renderRightOrderPanel()}
       </main>
@@ -2093,23 +2090,22 @@ window.setActiveNav = function (tab) {
 
 window.setSearchQuery = function (val) {
   state.searchQuery = val;
-  const cursorPos = val.length;
-  render();
-  const input = document.getElementById('menu-search-input');
-  if (input) {
-    input.focus();
-    input.setSelectionRange(cursorPos, cursorPos);
+  const filtered = getFilteredMenu();
+  const menuGrid = document.getElementById('menu-grid-container');
+  if (menuGrid) {
+    menuGrid.innerHTML = renderMenuGridHtml(filtered);
+  }
+  const daftarMenuGrid = document.getElementById('daftar-menu-grid-container');
+  if (daftarMenuGrid) {
+    daftarMenuGrid.innerHTML = renderDaftarMenuGridHtml(filtered);
   }
 };
 
 window.setOpenBillSearch = function (val) {
   state.openBillSearch = val;
-  const cursorPos = val.length;
-  render();
-  const input = document.getElementById('open-bill-search-input');
-  if (input) {
-    input.focus();
-    input.setSelectionRange(cursorPos, cursorPos);
+  const listContainer = document.getElementById('open-bill-list-container');
+  if (listContainer) {
+    listContainer.innerHTML = renderOpenBillListHtml(getFilteredOpenBills());
   }
 };
 
@@ -2138,12 +2134,15 @@ window.setOrderType = function (type) {
 
 window.setCustomerName = function (val) {
   state.customerName = val;
-  const cursorPos = val.length;
-  render();
-  const input = document.getElementById('customer-name-input');
-  if (input) {
-    input.focus();
-    input.setSelectionRange(cursorPos, cursorPos);
+  const btn = document.getElementById('confirm-order-btn');
+  if (btn) {
+    const canConfirm = state.cart.length > 0 && state.customerName.trim().length > 0;
+    btn.disabled = !canConfirm;
+    btn.className = `w-full py-3.5 px-4 rounded-xl text-sm font-bold transition ${
+      canConfirm
+        ? 'bg-primary hover:bg-primary-hover text-white cursor-pointer'
+        : 'bg-[#EAE8E1] text-ink-secondary cursor-not-allowed'
+    }`;
   }
 };
 
@@ -2205,13 +2204,67 @@ window.closePaymentModal = function () {
   renderModals();
 };
 
-window.setCashInput = function (val) {
-  state.cashInput = Number.isNaN(val) ? 0 : Math.max(0, val);
-  renderModals();
+function updatePaymentCashUI() {
+  if (!state.currentOrder) return;
+  const o = state.currentOrder;
+  const change = state.cashInput - o.total;
+  const isTunaiValid = state.cashInput >= o.total;
+
   const input = document.getElementById('cash-amount-input');
   if (input) {
-    input.focus();
+    input.value = 'Rp ' + state.cashInput.toLocaleString('id-ID');
   }
+
+  const changeEl = document.getElementById('cash-change-display');
+  if (changeEl) {
+    changeEl.textContent = change >= 0 ? formatRupiah(change) : 'Nominal kurang';
+    changeEl.className = `text-lg font-extrabold ${
+      change >= 0 ? 'text-ink-primary' : 'text-red-600'
+    }`;
+  }
+
+  const payBtn = document.getElementById('pay-submit-btn');
+  if (payBtn) {
+    payBtn.disabled = !isTunaiValid;
+    payBtn.className = `px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
+      isTunaiValid
+        ? 'bg-primary hover:bg-primary-hover text-white cursor-pointer'
+        : 'bg-[#EAE8E1] text-ink-secondary cursor-not-allowed'
+    }`;
+  }
+
+  const quickCashWrap = document.getElementById('quick-cash-buttons');
+  if (quickCashWrap) {
+    const quickCash = getQuickCashOptions(o.total);
+    quickCashWrap.innerHTML = quickCash
+      .map((opt) => {
+        const active = state.cashInput === opt.amount;
+        return `
+          <button
+            onclick="setCashInput(${opt.amount})"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-primary text-white'
+                : 'bg-surface text-ink-primary border border-border hover:bg-cream'
+            }"
+          >
+            ${opt.label}
+          </button>
+        `;
+      })
+      .join('');
+  }
+}
+
+window.setCashInputFromText = function (rawValue) {
+  const digits = String(rawValue).replace(/\D/g, '');
+  state.cashInput = digits ? parseInt(digits, 10) : 0;
+  updatePaymentCashUI();
+};
+
+window.setCashInput = function (val) {
+  state.cashInput = Number.isNaN(val) ? 0 : Math.max(0, val);
+  updatePaymentCashUI();
 };
 
 window.payOpenBill = function (code) {
