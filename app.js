@@ -27,7 +27,7 @@ const MENU_ITEMS = [
     description:
       'Nangka muda dimasak perlahan dengan santan dan gula aren khas Yogyakarta, menghadirkan cita rasa manis gurih autentik.',
     image:
-      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+      'https://assets.telkomsel.com/public/2024-12/gudeg-jogja.png',
   },
   {
     id: 'opor-ayam',
@@ -40,7 +40,7 @@ const MENU_ITEMS = [
     description:
       'Potongan ayam empuk berkuah santan gurih dengan racikan rempah kunyit, serai, dan daun salam yang harum.',
     image:
-      'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80',
+      'https://www.dapurkobe.co.id/wp-content/uploads/opor-ayam-kuning-special.jpg',
   },
   {
     id: 'ayam-goreng-kalasan',
@@ -81,7 +81,7 @@ const MENU_ITEMS = [
     description:
       'Krecek kulit sapi kenyal dimasak dengan bumbu santan pedas gurih dan kacang tolo khas Jawa.',
     image:
-      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPJGvP5VIizYCu7NtJriAK6Dv-MmF9bJasUOKTSXsw6b0RDUBMH8aXSDP1&s=10',
   },
   {
     id: 'oseng-tempe-cabe-hijau',
@@ -94,7 +94,7 @@ const MENU_ITEMS = [
     description:
       'Tumis tempe potong dadu dengan irisan cabai hijau segar, bawang merah, dan kecap manis.',
     image:
-      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_dY1qcHob_MH3ZE0guBekNod6G2lapllIj-J27Fskb6RN_Ov3Y9ayd5s&s=10',
   },
   {
     id: 'sayur-asem',
@@ -108,7 +108,7 @@ const MENU_ITEMS = [
     description:
       'Sayur berkuah asam segar berisi labu siam, kacang panjang, jagung manis, dan melinjo.',
     image:
-      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+      'https://cdn.grid.id/crop/0x0:0x0/1200x630/filters:format(webp):quality(80)/photo/2026/11/10/sayur-asem-betawijpg-20261110101441.jpg',
   },
   {
     id: 'aneka-lalapan-dan-sambal',
@@ -121,7 +121,7 @@ const MENU_ITEMS = [
     description:
       'Sayuran lalap segar (timun, kemangi, kol, selada) lengkap dengan sambal terasi atau sambal bawang.',
     image:
-      'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+      'https://www.dapurkobe.co.id/wp-content/uploads/sambal-lalapan-penyet.jpg',
   },
 
   // B. NON PRASMANAN - MAKANAN UTAMA - MAKANAN KHAS INDONESIA (9-16)
@@ -136,7 +136,7 @@ const MENU_ITEMS = [
     description:
       'Nasi goreng bumbu terasi dan bawang putih dengan suwiran ayam kampung, telur mata sapi, dan acar segar.',
     image:
-      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
+      'https://asset.kompas.com/crops/VcgvggZKE2VHqIAUp1pyHFXXYCs=/202x66:1000x599/1200x800/data/photo/2023/05/07/6456a450d2edd.jpg',
   },
   {
     id: 'soto-ayam-kampung',
@@ -149,7 +149,7 @@ const MENU_ITEMS = [
     description:
       'Kuah kaldu ayam kuning hangat dengan suwiran ayam kampung, soun, telur rebus, dan taburan koya gurih.',
     image:
-      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+      'https://asset.kompas.com/crops/K_zJZAsinC2YWJM1n1w2TDUsBB4=/0x0:1000x667/1200x800/data/photo/2024/01/16/65a5dac64a34e.jpg',
   },
   {
     id: 'gudeg-jogja-komplit',
@@ -162,7 +162,7 @@ const MENU_ITEMS = [
     description:
       'Paket nasi hangat dengan gudeg nangka, sambal krecek, telur pindang, dan ayam suwir opor khas Jogja.',
     image:
-      'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+      'https://indonesiakaya.com/wp-content/uploads/2023/04/g_Artboard_1.jpg',
   },
   {
     id: 'ayam-penyet-sambal-ijo',
@@ -175,7 +175,7 @@ const MENU_ITEMS = [
     description:
       'Ayam goreng empuk yang dipenyet dengan sambal cabai hijau pedas gurih, tahu, tempe, dan lalapan.',
     image:
-      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+      'https://img-global.cpcdn.com/recipes/57b00d1a3389512a/1200x630cq80/photo.jpg',
   },
   {
     id: 'ikan-bakar-jimbaran',
@@ -188,7 +188,7 @@ const MENU_ITEMS = [
     description:
       'Ikan segar bakar bumbu khas Jimbaran yang kaya rempah, disajikan bersama sambal matah dan nasi putih.',
     image:
-      'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+      'https://assets-src.ajinomoto.co.id/uploads/visit/2023/10/10/images/thumbnail-ikan-bakar-jimbaran._700d3279961215daac40108a127878cd.png',
   },
   {
     id: 'sate-ayam-sapi',
@@ -214,7 +214,7 @@ const MENU_ITEMS = [
     description:
       'Sup daging sapi berkuah hitam pekat khas kluwek Jawa Timur, dilengkapi tauge pendek, telur asin, dan sambal.',
     image:
-      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+      'https://sanex.co.id/wp-content/uploads/2024/06/resep-rawon-daging-surabaya_43.jpeg',
   },
   {
     id: 'tongseng-kambing',
@@ -227,7 +227,7 @@ const MENU_ITEMS = [
     description:
       'Olahan daging kambing empuk dalam kuah santan rempah manis pedas dengan irisan kol, tomat, dan cabai rawit.',
     image:
-      'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80',
+      'https://www.unileverfoodsolutions.co.id/dam/global-ufs/mcos/SEA/calcmenu/recipes/ID-recipes/red-meats-&-red-meat-dishes/lamb-tongseng/main-header.jpg',
   },
 
   // B. NON PRASMANAN - MAKANAN UTAMA - MAKANAN BARAT (17-23)
@@ -294,7 +294,7 @@ const MENU_ITEMS = [
     description:
       'Fillet ikan dori goreng tepung renyah keemasan dengan kentang goreng dan saus tartar segar.',
     image:
-      'https://images.unsplash.com/photo-1579208575657-c595a05383b7?auto=format&fit=crop&w=800&q=80',
+      'https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/44d0821e0ef635fbb459d44156fe501c/Derivates/03ddcb95a40648b24410d7f62ba22d42c6a1b78c.jpg',
   },
   {
     id: 'classic-beef-burger',
@@ -335,7 +335,7 @@ const MENU_ITEMS = [
     description:
       'Ayam goreng tepung panko renyah khas Jepang, disajikan dengan nasi hangat, salad kol, dan saus tonkatsu.',
     image:
-      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+      'https://tildaricelive.s3.eu-central-1.amazonaws.com/wp-content/uploads/2021/06/22092411/Chicken-Katsu-Curry.jpg',
   },
   {
     id: 'beef-teriyaki-donburi',
@@ -348,7 +348,7 @@ const MENU_ITEMS = [
     description:
       'Irisan daging sapi tipis dimasak saus teriyaki manis gurih di atas semangkuk nasi pulen dan taburan wijen.',
     image:
-      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+      'https://ichibansushi.co.id/wp-content/uploads/2023/07/BEEF-TERIYAKI-DONBURI.jpg',
   },
   {
     id: 'salmon-teriyaki',
@@ -361,7 +361,7 @@ const MENU_ITEMS = [
     description:
       'Fillet salmon panggang dengan glasir saus teriyaki autentik, disajikan dengan nasi putih dan edamame.',
     image:
-      'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+      'https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/2b81838b5f304b36e86919907d4bb6b9/Derivates/720a05137cb22176f2fe02aa1a91054a1b87fd9a.jpg',
   },
   {
     id: 'ramen-ayam-pedas',
@@ -374,7 +374,7 @@ const MENU_ITEMS = [
     description:
       'Mi ramen kenyal dalam kuah kaldu pedas gurih dengan topping ayam chashu, telur ajitama, dan nori.',
     image:
-      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+      'https://www.marionskitchen.com/wp-content/uploads/2021/07/Spicy-Korean-Chicken-Ramen-1.jpg',
   },
   {
     id: 'sushi-roll',
@@ -402,7 +402,7 @@ const MENU_ITEMS = [
     description:
       'Aci digoreng renyah di luar dan kenyal di dalam, disajikan hangat dengan bumbu rujak pedas manis.',
     image:
-      'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80',
+      'https://www.dapurkobe.co.id/wp-content/uploads/cireng-mercon.jpg',
   },
   {
     id: 'risol-ayam',
@@ -441,7 +441,7 @@ const MENU_ITEMS = [
     description:
       'Bola-bola ubi kopong manis renyah yang digoreng keemasan, favorit camilan santai sore hari.',
     image:
-      'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80',
+      'https://cdn0-production-images-kly.akamaized.net/jJPjWVPXXHzHQM4g2ujTzi-Zyag=/1280x720/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/9330623/original/062012700_1787393974-ChatGPT_Image_Aug_22__2026__05_10_13_PM.jpg',
   },
   {
     id: 'mendoan',
@@ -454,7 +454,7 @@ const MENU_ITEMS = [
     description:
       'Tempe mendoan khas Banyumas berbalut adonan tepung daun bawang hangat, disajikan bersama sambal kecap.',
     image:
-      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+      'https://assets.unileversolutions.com/recipes-v2/257292.jpg',
   },
   {
     id: 'takoyaki',
@@ -467,7 +467,7 @@ const MENU_ITEMS = [
     description:
       'Bola adonan panggang khas Jepang berisi potongan gurita, disiram saus takoyaki, mayones, dan katsuobushi.',
     image:
-      'https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=800&q=80',
+      'https://iamafoodblog.com/wp-content/uploads/2024/12/takoyaki-recipe-4790w.jpg',
   },
   {
     id: 'tempura-udang',
@@ -480,7 +480,7 @@ const MENU_ITEMS = [
     description:
       'Udang segar berlapis tepung tempura ringan dan renyah, disajikan bersama saus celup tentsuyu.',
     image:
-      'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+      'https://www.unileverfoodsolutions.co.id/dam/global-ufs/mcos/SEA/calcmenu/recipes/ID-recipes/tempura-shrimp-crackers/tempura-peyek-udang45.jpg',
   },
 
   // C. NON PRASMANAN - MAKANAN RINGAN - MAKANAN PEMBUKA (36-37)
@@ -495,7 +495,7 @@ const MENU_ITEMS = [
     description:
       'Sup kaldu dashi hangat dengan pasta miso fermentasi, potongan tahu sutra, rumput laut wakame, dan daun bawang.',
     image:
-      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+      'https://www.justonecookbook.com/wp-content/uploads/2022/06/Miso-Soup-8297-I.jpg',
   },
   {
     id: 'caesar-salad',
@@ -508,7 +508,7 @@ const MENU_ITEMS = [
     description:
       'Selada romaine segar dengan crouton renyah, parutan keju parmesan, dan dressing caesar klasik.',
     image:
-      'https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=800&q=80',
+      'https://bakerbynature.com/wp-content/uploads/2025/01/Caesar-Salad-9.jpg',
   },
 
   // D. NON PRASMANAN - MINUMAN - ESPRESSO BASED (38-41)
@@ -523,7 +523,7 @@ const MENU_ITEMS = [
     description:
       'Ekstraksi kopi arabika pilihan dengan crema tebal dan karakter rasa pekat yang aromatik.',
     image:
-      'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80',
+      'https://www.foodandwine.com/thmb/yw7ewnRzpLmCinll7pg61q9Ka9Y=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Ultrasonic-Espresso-Breakthrough-FT-DGTL0626-215f5030e70f41df9a56c3020fe7c71c.jpg',
   },
   {
     id: 'cappuccino',
@@ -549,7 +549,7 @@ const MENU_ITEMS = [
     description:
       'Espresso lembut berpadu susu segar yang creamy dan nyaman dinikmati panas maupun dingin.',
     image:
-      'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+      'https://cdn.apartmenttherapy.info/image/upload/v1725912046/k/Photo/Recipes/2024-09-how-to-make-a-latte/how-to-make-a-latte-656.jpg',
   },
   {
     id: 'americano',
@@ -590,7 +590,7 @@ const MENU_ITEMS = [
     description:
       'Kopi susu klasik dengan gula aren organik pilihan.',
     image:
-      'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+      'https://cdn0-production-images-kly.akamaized.net/n_Az4LCMctZlXoDMQHvn8VsmOos=/1x95:1000x658/500x281/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3967955/original/097896800_1647662282-shutterstock_1242853426.jpg',
   },
 
   // D. NON PRASMANAN - MINUMAN - MANUAL BREW (44-45)
@@ -605,7 +605,7 @@ const MENU_ITEMS = [
     description:
       'Seduhan kopi bubuk robusta-arabika tradisional khas pedesaan Jawa dengan aroma kuat dan autentik.',
     image:
-      'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+      'https://cdn-jpr.jawapos.com/images/43/2025/10/16/Desain-tanpa-judhul_20251016_135004_0000-3017912952.png',
   },
   {
     id: 'kopi-vietnam-drip',
@@ -618,7 +618,7 @@ const MENU_ITEMS = [
     description:
       'Kopi seduh perlahan dengan saringan phin di atas susu kental manis, menghasilkan rasa manis pekat yang khas.',
     image:
-      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+      'https://www.nescafe.com/id/sites/default/files/styles/image_webp_conversion/public/2025-07/Teknik_Kopi_Vietnam_Drip_yang_Kekinian_dan_Super_Nikmat_2880x1660.jpg.webp?itok=ltt01ZxQ',
   },
 ];
 
