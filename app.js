@@ -66,7 +66,7 @@ const MENU_ITEMS = [
     description:
       'Ikan nila segar pilihan yang digoreng garing atau dibakar dengan olesan kecap manis dan bumbu rempah desa.',
     image:
-      'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=800&q=80',
+      'https://www.dapurkobe.co.id/wp-content/uploads/nila-goreng-sambal-cibiuk.jpg',
   },
 
   // A. PRASMANAN - SAYUR DAN PELENGKAP (5-8)
@@ -577,7 +577,7 @@ const MENU_ITEMS = [
     description:
       'Perpaduan kopi, susu creamy, dan gula aren yang manis dan menyegarkan.',
     image:
-      'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+      'https://png.pngtree.com/png-clipart/20250814/original/pngtree-iced-coffee-with-cream-and-beans-on-black-background-png-image_21716841.png',
   },
   {
     id: 'kopi-susu-gula-aren',
@@ -590,7 +590,7 @@ const MENU_ITEMS = [
     description:
       'Kopi susu klasik dengan gula aren organik pilihan.',
     image:
-      'https://cdn0-production-images-kly.akamaized.net/n_Az4LCMctZlXoDMQHvn8VsmOos=/1x95:1000x658/500x281/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3967955/original/097896800_1647662282-shutterstock_1242853426.jpg',
+      'https://image.astronauts.cloud/product-images/2026/10/493898992775002964DILANCrunchyCaramelChocolatePouch95gram84_39eb7748-b791-4cf2-bb63-82fad540a517_900x900.png',
   },
 
   // D. NON PRASMANAN - MINUMAN - MANUAL BREW (44-45)
